@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peppercorn Path — UK Lease Extension Cost Calculator & Toolkit</title>
+<meta name="description" content="Estimate your UK lease extension premium, see the full process timeline and total costs, and generate a one-page brief to save solicitor hours. Free estimator.">
+<style>
+  :root{
+    --ink:#16232b; --ink-soft:#4a5b64; --bg:#f6f8f7; --card:#ffffff;
+    --brand:#0e5b45; --brand-dark:#0a4433; --accent:#e8b93c; --line:#dde5e2;
+    --ok:#1c7c4f; --warn:#b45309; --radius:14px;
+    --shadow:0 1px 2px rgba(22,35,43,.06),0 8px 24px rgba(22,35,43,.07);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.55}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header.site{background:var(--brand-dark);color:#fff;padding:14px 0}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+  .logo span{color:var(--accent)}
+  nav a{color:#cfe6dd;text-decoration:none;margin-left:18px;font-size:.95rem}
+  nav a:hover{color:#fff}
+  .hero{background:linear-gradient(160deg,var(--brand-dark),var(--brand));color:#fff;padding:56px 0 64px}
+  .hero h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 14px;letter-spacing:-.02em}
+  .hero p.lead{font-size:1.1rem;color:#d7ebe3;max-width:640px;margin:0 0 26px}
+  .cta{display:inline-block;background:var(--accent);color:#2b2205;font-weight:700;
+       padding:13px 26px;border-radius:999px;text-decoration:none;font-size:1.02rem}
+  .cta:hover{filter:brightness(1.06)}
+  .hero .trust{margin-top:18px;font-size:.85rem;color:#a9cfc2}
+  section{padding:44px 0}
+  h2{font-size:1.5rem;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--ink-soft);margin:0 0 22px;max-width:680px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+        box-shadow:var(--shadow);padding:24px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 5px}
+  label .hint{font-weight:400;color:var(--ink-soft);font-size:.82rem}
+  input[type=number]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;
+        font-size:1rem;background:#fbfdfc}
+  input[type=number]:focus{outline:2px solid var(--brand);outline-offset:1px}
+  .regime{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+  .regime button{flex:1;min-width:150px;padding:10px 12px;border-radius:9px;border:1px solid var(--line);
+        background:#fff;cursor:pointer;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
+  .regime button.active{border-color:var(--brand);background:#eaf5f0;color:var(--brand-dark)}
+  .btn{display:inline-block;border:0;border-radius:999px;padding:12px 24px;font-size:1rem;
+       font-weight:700;cursor:pointer;background:var(--brand);color:#fff}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.ghost{background:#fff;color:var(--brand-dark);border:1.5px solid var(--brand)}
+  .result{display:none;margin-top:20px}
+  .result.show{display:block}
+  .range-big{font-size:clamp(1.4rem,3.5vw,2rem);font-weight:800;color:var(--brand-dark);letter-spacing:-.01em}
+  .pill{display:inline-block;background:#eaf5f0;color:var(--brand-dark);border-radius:999px;
+        padding:3px 12px;font-size:.8rem;font-weight:700;margin-left:8px;vertical-align:middle}
+  table.costs{width:100%;border-collapse:collapse;margin-top:14px;font-size:.95rem}
+  table.costs td{padding:9px 6px;border-bottom:1px solid var(--line)}
+  table.costs td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.costs tr.total td{font-weight:800;border-bottom:0;font-size:1.02rem}
+  .assump{background:#fbf7ec;border:1px solid #eee2c0;border-radius:10px;padding:12px 14px;
+          font-size:.85rem;color:#5c4d1e;margin-top:14px}
+  .timeline{list-style:none;margin:0;padding:0;position:relative}
+  .timeline::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .timeline li{position:relative;padding:0 0 20px 46px}
+  .timeline .dot{position:absolute;left:6px;top:4px;width:20px;height:20px;border-radius:50%;
+        background:var(--brand);color:#fff;font-size:.7rem;font-weight:700;display:flex;
+        align-items:center;justify-content:center}
+  .timeline b{display:block}
+  .timeline .dur{color:var(--ink-soft);font-size:.85rem}
+  .timeline .risk{color:var(--warn);font-size:.85rem}
+  .faq details{border-bottom:1px solid var(--line);padding:13px 2px}
+  .faq summary{font-weight:600;cursor:pointer}
+  .faq p{color:var(--ink-soft);margin:8px 0 4px}
+  .disclaimer{background:#fff;border:1px solid var(--line);border-left:4px solid var(--warn);
+        border-radius:10px;padding:14px 16px;font-size:.85rem;color:var(--ink-soft);margin-top:18px}
+  footer{padding:30px 0 44px;color:var(--ink-soft);font-size:.85rem;border-top:1px solid var(--line)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);
+        color:#fff;padding:11px 20px;border-radius:999px;font-size:.9rem;opacity:0;
+        pointer-events:none;transition:opacity .25s}
+  .toast.show{opacity:1}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step .n{width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;
+        display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="logo">Peppercorn<span>Path</span></div>
+    <nav>
+      <a href="#estimator">Estimator</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#costs">Costs</a>
+      <a href="#brief">Solicitor brief</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>What will your lease extension actually cost?</h1>
+    <p class="lead">Estimate the premium, see the true all-in cost, follow the process step by step —
+    and generate a one-page brief that saves you solicitor hours. Free, private, no sign-up.</p>
+    <a class="cta" href="#estimator">Estimate my premium →</a>
+    <div class="trust">Estimate only — a formal extension requires a RICS valuation and legal advice. We show our working.</div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Three steps, about two minutes.</p>
+    <div class="steps">
+      <div class="step card"><div class="n">1</div><b>Enter your details</b><p class="sub" style="margin:0">Flat value, years left on the lease, ground rent.</p></div>
+      <div class="step card"><div class="n">2</div><b>See your range</b><p class="sub" style="margin:0">Premium estimate with assumptions, plus the full timeline and all-in costs.</p></div>
+      <div class="step card"><div class="n">3</div><b>Take it to a solicitor</b><p class="sub" style="margin:0">Download a one-page brief with your facts and questions — they bill less, you get faster answers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="estimator" style="padding-top:10px">
+  <div class="wrap">
+    <h2>Premium estimator</h2>
+    <p class="sub">A planning estimate based on published market ranges. Your solicitor and a RICS valuer will produce the formal figures.</p>
+    <div class="card">
+      <div class="grid2">
+        <div>
+          <label>Property value today <span class="hint">(what your flat would sell for, assuming a long lease)</span></label>
+          <input type="number" id="inValue" min="0" step="1000" placeholder="e.g. 250000" value="250000">
+
+          <label>Years remaining on the lease</label>
+          <input type="number" id="inYears" min="1" max="999" step="1" placeholder="e.g. 88" value="88">
+
+          <label>Annual ground rent <span class="hint">(£ per year; enter 0 if peppercorn)</span></label>
+          <input type="number" id="inGround" min="0" step="25" placeholder="e.g. 250" value="250">
+        </div>
+        <div>
+          <label>Which rules apply?</label>
+          <div class="regime">
+            <button type="button" id="regimeNew" class="active">New leasehold law<br><span style="font-weight:400;font-size:.8rem">990-year extension, no marriage value</span></button>
+            <button type="button" id="regimeOld">Current / old rules<br><span style="font-weight:400;font-size:.8rem">99 years, marriage value if under 80 yrs</span></button>
+          </div>
+          <label style="margin-top:18px">Is there a dispute risk? <span class="hint">(uncooperative landlord, uncertain valuation)</span></label>
+          <div class="regime">
+            <button type="button" id="riskNo" class="active">Likely smooth</button>
+            <button type="button" id="riskYes">Possible dispute</button>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px">
+        <button class="btn" id="calcBtn">Calculate my estimate</button>
+      </div>
+
+      <div class="result" id="result">
+        <div style="margin-top:6px">
+          <span class="sub" style="margin:0 0 4px;display:block">Estimated lease extension premium</span>
+          <span class="range-big" id="premRange">—</span>
+          <span class="pill" id="regimePill">New law</span>
+        </div>
+        <div class="assump" id="assumpBox"></div>
+        <div class="disclaimer">This is a planning estimate, not a valuation or legal advice. Formal premiums depend on a RICS valuation, your lease's exact wording, and negotiation. Always confirm with a solicitor before serving any notice.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <h2>The process, step by step</h2>
+    <p class="sub">Typical timings. The formal route is a statutory process — deadlines matter, which is why the tracker in the full report exists.</p>
+    <div class="card">
+      <ol class="timeline" id="timelineList"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="costs">
+  <div class="wrap">
+    <h2>True all-in costs</h2>
+    <p class="sub">The premium is only part of it. Here's what people are surprised by.</p>
+    <div class="card" id="costCard">
+      <p class="sub" style="margin:0">Run the estimator above to see your personalised breakdown.</p>
+    </div>
+  </div>
+</section>
+
+<section id="brief">
+  <div class="wrap">
+    <h2>The solicitor brief</h2>
+    <p class="sub">Solicitors bill £200–£400 per hour. A clean one-page brief with your facts, your estimate and your questions typically saves an hour of their time — and gets you sharper advice faster. Included in the full report.</p>
+    <div class="card">
+      <button class="btn" id="briefBtn" disabled>Generate my brief (PDF)</button>
+      <span class="sub" id="briefHint" style="margin:0 0 0 12px;display:inline-block">Run the estimator first.</span>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <h2>Common questions</h2>
+    <div class="card">
+      <details open>
+        <summary>What is a lease extension?</summary>
+        <p>Most flats in England and Wales are leasehold: you own the flat for a fixed number of years, not the building. Extending the lease (typically by 990 years under the new rules, or adding 90 years under the old) makes your flat far easier to sell and mortgage, and stops the lease losing value as it shortens.</p>
+      </details>
+      <details>
+        <summary>When does it get expensive?</summary>
+        <p>Two triggers: when the lease drops below ~80 years (under the old rules, "marriage value" roughly doubles the premium at that point), and when ground rent is high or doubling. Below 80 years, extend sooner rather than later.</p>
+      </details>
+      <details>
+        <summary>What does the new leasehold law change?</summary>
+        <p>The Leasehold and Freehold Reform Act brings 990-year extensions as standard, abolishes marriage value, reduces ground rents to a peppercorn on extension, and streamlines some steps. Commencement timing has shifted — this tool lets you compare both rule-sets so you can see the difference.</p>
+      </details>
+      <details>
+        <summary>Do I need a valuation?</summary>
+        <p>Yes, for the formal process: a RICS valuer assesses the premium. Our estimate is a planning range to help you budget and ask better questions — it is not a substitute.</p>
+      </details>
+      <details>
+        <summary>What if my landlord ignores me or overprices?</summary>
+        <p>You can serve a statutory notice and, if no agreement is reached, apply to the First-tier Tribunal, which can set the premium. It adds months and cost — which is why the brief and deadline tracker exist.</p>
+      </details>
+      <details>
+        <summary>Is this legal or financial advice?</summary>
+        <p>No. Peppercorn Path provides information and estimates only. Always take regulated advice from a solicitor (and a RICS valuer for the formal premium) before acting.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Peppercorn Path</b> — information and estimates for UK leaseholders. Not a law firm, not a regulated advisor, not a valuation.
+    Estimates are based on published market ranges and stated assumptions; actual outcomes vary with lease wording, valuation and negotiation.</p>
+    <p>© 2026 Peppercorn Path. Built for leaseholders, not landlords.
+    <a href="terms.html" style="color:inherit">Terms of use & privacy</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  // ---------- state ----------
+  var state = { regime:"new", dispute:false, lastResult:null };
+
+  var el = function(id){ return document.getElementById(id); };
+
+  // ---------- estimator model ----------
+  // Market-anchored midpoints: % of property value for a smooth private-residential
+  // extension, by years remaining. Interpolated; range = mid ±20/25%.
+  // Sources: observed market outcomes & published calculators (planning figures only).
+  var ANCHORS = [
+    [125, 0.030],[115, 0.045],[105, 0.065],[95, 0.085],[90, 0.100],
+    [85, 0.120],[80, 0.150],[75, 0.190],[70, 0.230],[60, 0.300],[50, 0.380]
+  ];
+
+  function pctForYears(t){
+    if (t >= ANCHORS[0][0]) return ANCHORS[0][1];
+    if (t <= ANCHORS[ANCHORS.length-1][0]) return ANCHORS[ANCHORS.length-1][1];
+    for (var i=0;i<ANCHORS.length-1;i++){
+      var a=ANCHORS[i], b=ANCHORS[i+1];
+      if (t <= a[0] && t >= b[0]){
+        var f=(a[0]-t)/(a[0]-b[0]);
+        return a[1] + f*(b[1]-a[1]);
+      }
+    }
+    return 0.1;
+  }
+
+  function annuity(g, rate, years){ // present value of ground rent stream
+    if (g<=0 || years<=0) return 0;
+    return g * (1 - Math.pow(1+rate, -years)) / rate;
+  }
+
+  function money(n){
+    return "£" + Math.round(n).toLocaleString("en-GB");
+  }
+
+  function calculate(){
+    var V = parseFloat(el("inValue").value) || 0;
+    var T = parseInt(el("inYears").value, 10) || 0;
+    var G = parseFloat(el("inGround").value) || 0;
+
+    if (V <= 0 || T <= 0){ toast("Enter a property value and years remaining."); return null; }
+
+    var mid = pctForYears(T) * V;
+    var notes = [];
+
+    // Ground rent component
+    var grComponent = 0;
+    if (state.regime === "old" && G > 0){
+      grComponent = annuity(G, 0.08, T);
+      notes.push("Ground rent of " + money(G) + "/yr capitalised at 8% over " + T + " years adds ≈ " + money(grComponent) + " (old rules).");
+    } else if (state.regime === "new" && G > 0){
+      notes.push("Under the new rules your ground rent reduces to a peppercorn on extension — no capitalisation added.");
+    }
+
+    // Marriage value effect (old rules, under ~80 years)
+    var mvNote = "";
+    if (state.regime === "old" && T < 80){
+      mvNote = " Lease is under 80 years: under the old rules, marriage value can apply and push premiums materially higher — this is the strongest reason to extend sooner.";
+    }
+    if (state.regime === "new" && T < 80){
+      notes.push("Under the new rules marriage value is abolished, which is the biggest saving for short leases.");
+    }
+
+    var low  = (mid + grComponent) * 0.80;
+    var high = (mid + grComponent) * 1.25;
+    if (state.regime === "new" && T < 80){ low *= 0.85; high *= 0.85; } // marriage-value abolition benefit
+
+    var result = {
+      V:V, T:T, G:G, regime:state.regime, dispute:state.dispute,
+      low:low, mid:mid+grComponent, high:high,
+      notes:notes, mvNote:mvNote
+    };
+    state.lastResult = result;
+    return result;
+  }
+
+  // ---------- rendering ----------
+  var STAGES = [
+    {t:"Eligibility & document check", d:"1–2 weeks", x:"Check your lease, ownership period (2-year rule under old rules) and gather the lease + any service charge accounts."},
+    {t:"RICS valuation", d:"2–4 weeks", x:"A valuer assesses the premium. Get one valuer's figure before negotiating."},
+    {t:"Informal approach to landlord", d:"2–6 weeks", x:"Many extensions start with a polite offer. Freehold reversioners sometimes overprice — the valuation is your anchor."},
+    {t:"Formal statutory notice", d:"1 day to serve", x:"The s42 notice (or new-law equivalent) starts the clock. Response windows are statutory — missing yours is costly."},
+    {t:"Negotiation window", d:"2–6 months", x:"Landlord must respond with counter-terms. New rules compress some timelines; old rules allow 6 months + extensions."},
+    {t:"Tribunal (if disputed)", d:"6–12 months", risk:true, x:"First-tier Tribunal can set the premium if agreement fails. Adds cost — budget a contingency if your landlord is difficult."},
+    {t:"Transfer deed & completion", d:"4–8 weeks", x:"Deed prepared, premium paid, Land Registry updated. You now have a vastly more saleable flat."}
+  ];
+
+  function renderTimeline(){
+    var ol = el("timelineList"); ol.innerHTML = "";
+    STAGES.forEach(function(s, i){
+      var li = document.createElement("li");
+      li.innerHTML = '<span class="dot">'+(i+1)+'</span><b>'+s.t+'</b>'+
+        '<span class="dur">'+s.d+'</span> — '+s.x +
+        (s.risk ? '<div class="risk">⚠ Risk stage: only applies if negotiation fails.</div>' : "");
+      ol.appendChild(li);
+    });
+  }
+
+  function renderResult(r){
+    el("result").classList.add("show");
+    el("premRange").textContent = money(r.low) + " – " + money(r.high);
+    el("regimePill").textContent = r.regime === "new" ? "New law" : "Current rules";
+
+    var a = "Assumptions: market-anchored planning ranges (±20–25%), premium as % of flat value by lease length";
+    if (r.G > 0 && r.regime === "old") a += ", ground rent capitalised at 8%";
+    if (r.T < 80) a += (r.regime === "old" ? ", marriage value may apply (under 80 yrs)" : ", marriage value abolished under new rules");
+    a += ". Not a RICS valuation.";
+    el("assumpBox").textContent = a + (r.mvNote || "");
+
+    renderCosts(r);
+    el("briefBtn").disabled = false;
+    el("briefHint").textContent = "Ready — one page, your facts and questions.";
+  }
+
+  function renderCosts(r){
+    var rows = [
+      ["Estimated premium", money(r.low) + " – " + money(r.high)],
+      ["RICS valuation fee", "£800 – £1,500"],
+      ["Solicitor (extension)", "£1,500 – £3,000"],
+      ["Land Registry / deed", "£50 – £250"],
+      ["SDLT", r.regime ? "Usually £0 within your nil-rate band — confirm with solicitor" : ""],
+      ["Tribunal contingency", r.dispute ? "£500 – £3,000 (if disputed)" : "£0 (smooth route assumed)"]
+    ];
+    var lo = r.low + 800 + 1500 + 50, hi = r.high + 1500 + 3000 + 250 + (r.dispute ? 3000 : 0);
+    var html = '<table class="costs">';
+    rows.forEach(function(row){
+      if (!row[1]) return;
+      html += "<tr><td>"+row[0]+"</td><td>"+row[1]+"</td></tr>";
+    });
+    html += '<tr class="total"><td>Realistic all-in total</td><td>'+money(lo)+" – "+money(hi)+"</td></tr>";
+    html += "</table>";
+    html += '<div class="disclaimer" style="margin-top:12px">The premium is the big variable — everything else is fairly fixed. That\'s why the estimate matters more than anything else on this page.</div>';
+    el("costCard").innerHTML = html;
+  }
+
+  // ---------- solicitor brief (PDF) ----------
+  function toast(msg){
+    var t = el("toast"); t.textContent = msg; t.classList.add("show");
+    setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+
+  function briefText(r){
+    return [
+      "LEASE EXTENSION — SOLICITOR BRIEF",
+      "Generated " + new Date().toLocaleDateString("en-GB") + " by Peppercorn Path (estimates only, not legal advice)",
+      "",
+      "PROPERTY",
+      "  Estimated value (long lease): " + money(r.V),
+      "  Years remaining on lease: " + r.T,
+      "  Annual ground rent: " + (r.G > 0 ? money(r.G) : "Peppercorn / none"),
+      "  Rules basis: " + (r.regime === "new" ? "New leasehold law (990-yr, no marriage value)" : "Current/old rules"),
+      "",
+      "PEPPERCORN PATH PLANNING ESTIMATE",
+      "  Premium range: " + money(r.low) + " – " + money(r.high),
+      "  (Planning estimate from market-anchored ranges; formal premium requires RICS valuation.)",
+      r.notes.length ? "  Notes:\n" + r.notes.map(function(n){return "   - "+n;}).join("\n") : "",
+      "",
+      "QUESTIONS FOR MY SOLICITOR",
+      "  1. Does my lease contain any unusual clauses affecting the extension (e.g. forfeit provisions, consent requirements, staircasing)?",
+      "  2. Which rule-set applies to my notice given current commencement of the Leasehold and Freehold Reform Act?",
+      "  3. Do I qualify (2-year ownership rule / any exemptions)?",
+      "  4. What total cost do you foresee including your fees, and what is your payment plan?",
+      "  5. Should I instruct a valuer you recommend, and can you review the premium before I commit?",
+      "  6. If negotiation fails, what is your tribunal experience and estimated additional cost?",
+      "",
+      "MY CHECKLIST",
+      "  [ ] Obtain official copy of the lease (Land Registry)",
+      "  [ ] Note any ground rent doubling / escalation clauses",
+      "  [ ] Confirm service charge account status (any arrears?)",
+      "  [ ] Book RICS valuation",
+      "  [ ] Set reminder: do not serve any notice without solicitor sign-off",
+      "",
+      "Disclaimer: Peppercorn Path provides information and estimates only — not legal, valuation or regulated advice."
+    ].join("\n");
+  }
+
+  function generateBrief(){
+    var r = state.lastResult;
+    if (!r){ toast("Run the estimator first."); return; }
+
+    if (window.jspdf && window.jspdf.jsPDF){
+      try {
+        var doc = new window.jspdf.jsPDF({unit:"pt", format:"a4"});
+        var y = 56, x = 52, maxW = 492;
+        doc.setFont("helvetica","bold"); doc.setFontSize(16);
+        doc.text("Lease Extension — Solicitor Brief", x, y); y += 18;
+        doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.setTextColor(110);
+        doc.text("Generated " + new Date().toLocaleDateString("en-GB") + " by Peppercorn Path — estimates only, not legal advice.", x, y);
+        y += 22; doc.setTextColor(20);
+
+        var lines = briefText(r).split("\n");
+        lines.forEach(function(line){
+          if (y > 790){ doc.addPage(); y = 56; }
+          if (line === ""){ y += 8; return; }
+          var isHead = line === line.toUpperCase() && line.length > 3 && !line.startsWith(" ");
+          doc.setFont("helvetica", isHead ? "bold" : "normal");
+          doc.setFontSize(isHead ? 11 : 10);
+          var wrapped = doc.splitTextToSize(line, maxW);
+          wrapped.forEach(function(wl){
+            if (y > 790){ doc.addPage(); y = 56; }
+            doc.text(wl, x, y); y += 14;
+          });
+        });
+        doc.save("lease-extension-brief.pdf");
+        toast("Brief downloaded — attach it to your first email to a solicitor.");
+        return;
+      } catch(e){ /* fall through to text fallback */ }
+    }
+    // Fallback: plain text download
+    var blob = new Blob([briefText(r)], {type:"text/plain"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "lease-extension-brief.txt";
+    a.click();
+    toast("PDF library unavailable — downloaded a text version instead.");
+  }
+
+  // ---------- events ----------
+  function setRegime(mode){
+    state.regime = mode;
+    el("regimeNew").classList.toggle("active", mode === "new");
+    el("regimeOld").classList.toggle("active", mode === "old");
+  }
+  el("regimeNew").addEventListener("click", function(){ setRegime("new"); });
+  el("regimeOld").addEventListener("click", function(){ setRegime("old"); });
+  el("riskNo").addEventListener("click", function(){ state.dispute=false; el("riskNo").classList.add("active"); el("riskYes").classList.remove("active"); });
+  el("riskYes").addEventListener("click", function(){ state.dispute=true; el("riskYes").classList.add("active"); el("riskNo").classList.remove("active"); });
+  el("calcBtn").addEventListener("click", function(){
+    var r = calculate();
+    if (r) renderResult(r);
+  });
+  el("briefBtn").addEventListener("click", generateBrief);
+
+  renderTimeline();
+})();
+</script>
+</body>
+</html>
