@@ -15,7 +15,7 @@ Domain purchased 25 Dec 2026: **peppercornpath.co.uk**. Still to do: UK trade ma
 
 ## Files
 - `index.html` — the whole app (self-contained; jsPDF loaded from cdnjs CDN).
-- `terms.html` — Terms of use & Privacy policy (consumer-law + UK GDPR basics; fill in [BRACKETED] placeholders before launch).
+- `terms.html` — Terms of use & Privacy policy (consumer-law + UK GDPR basics; operator details filled in; ICO registration due before paid reports launch).
 - `lease-extension-toolkit-spec.md` — full product spec (copy in workspace root).
 
 ## Going live (free hosting)
